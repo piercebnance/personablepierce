@@ -1,2 +1,4 @@
+rain1.gif filter=lfs diff=lfs merge=lfs -text
+rain2.gif filter=lfs diff=lfs merge=lfs -text
 static/icons/rain1.gif filter=lfs diff=lfs merge=lfs -text
 static/icons/rain3.gif filter=lfs diff=lfs merge=lfs -text
