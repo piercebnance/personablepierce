@@ -151,16 +151,82 @@
             width: 108%;
             height: 130vh;
             z-index: 0;
-            background-image: url('/static/icons/minit_frens_dark.png');
+            background-image: url('/static/icons/rain3.gif');
             background-size: cover;
             background-position: center top;
             pointer-events: none;
             will-change: transform;
         }
 
+        html.splash-active {
+            overflow: hidden;
+        }
+
+        .splash {
+            align-items: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.72)), url('/static/icons/rain1.gif');
+            background-position: center;
+            background-size: cover;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            inset: 0;
+            justify-content: center;
+            position: fixed;
+            text-align: center;
+            transition: opacity 600ms ease;
+            z-index: 1000;
+        }
+
+        .splash h1 {
+            animation: splash-welcome-in 900ms ease-out both;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            margin: 0;
+        }
+
+        @keyframes splash-welcome-in {
+            from {
+                opacity: 0;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(100px);
+            }
+        }
+
+        .splash p {
+            margin: 1rem 0 0;
+        }
+
+        .splash.is-dismissed {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash.hidden {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .splash {
+                transition: none;
+            }
+
+            .splash h1 {
+                animation: none;
+            }
+        }
+
         .parallax-bg ~ * {
             position: relative;
             z-index: 1;
+        }
+
+        .parallax-bg ~ .splash {
+            position: fixed;
+            z-index: 1000;
         }
 
         @keyframes layerParallax {
@@ -182,9 +248,15 @@
     </style>
 </head>
 
+
 <body class="flex-wrap container-fluid ">
     <!-- Note: The parallax background effect may not work correctly on non-Chromium browsers -->
     <div class="parallax-bg" aria-hidden="true"></div>
+    <section class="splash" role="button" tabindex="0" aria-label="Enter Pierce's website">
+        <h1>Welcome to Pierce's Website</h1>
+        <p>Click anywhere to continue</p>
+    </section>
+    <script src="{{ url_for('static', path='styling.js') }}" defer></script>
     <div class=" w3-display-container w3-opacity-min" id="home">
         <div class="row align-items-center" p-3 style="height: 100vh;">
             <div class="col-sm-4 p-3"></div> <!-- Empty column for spacing reference -->
